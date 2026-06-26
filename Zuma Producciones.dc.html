@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="assets/image-slot.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#ffffff;color:#1d1d1f;font-family:'Poppins',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--cyan);color:#04161a}
+  :root{
+    --cyan:#1fc9dd;
+    --cyan-deep:#0e93a6;
+    --cyan-glow:rgba(31,201,221,.5);
+    --red:#e11226;
+    --ink:#0a0c0f;
+    --ink2:#0e1116;
+    --light:#f5f5f7;
+    --line:rgba(0,0,0,.09);
+    --line-d:rgba(255,255,255,.1);
+    --muted:#6e6e73;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes lineReveal{from{transform:translateY(120%)}to{transform:translateY(0)}}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  @keyframes spinRev{to{transform:rotate(-360deg)}}
+  @keyframes glowPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.85;transform:scale(1.08)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes floaty2{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+  @keyframes plusPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.25);opacity:1}}
+  @keyframes ringPulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes cueBob{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(8px);opacity:1}}
+  @keyframes rotIn{0%{opacity:0;transform:translateY(14px)}12%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+  @keyframes floatImg{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes heroZoom{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+  .pfGrid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:16px}
+  .locGrid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,4vw,56px);align-items:stretch}
+  @media(max-width:860px){.locGrid{grid-template-columns:1fr}}
+  @media(max-width:760px){.pfGrid{grid-auto-rows:210px}.pfCell{grid-column:1/-1!important;grid-row:span 1!important}}
+  .heroGrid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(420px,1.25fr) minmax(240px,.9fr);align-items:center;gap:clamp(20px,3vw,48px)}
+  @media(max-width:980px){
+    .heroGrid{grid-template-columns:1fr;text-align:center;gap:30px}
+    .heroCard{justify-self:center}
+    .heroLeft{order:1} .heroStage{order:2} .heroCard{order:3}
+    .socialRail{display:none!important}
+  }
+  @media(max-width:760px){.heroMk{display:none!important}}
+  @media(max-width:980px){.heroLeft p,.heroLeft .eyebrow{margin-left:auto;margin-right:auto}}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#0a0c0f"/>
+    <rect x="30" y="30" width="40" height="40" rx="8" fill="none" stroke="#1fc9dd" stroke-width="4"/>
+    <rect x="42" y="42" width="16" height="16" rx="3" fill="#e11226"/>
+  </svg>
+</template>
+
+<header data-header style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:18px clamp(18px,5vw,64px);transition:background .4s ease,backdrop-filter .4s ease,padding .4s ease,border-color .4s ease;border-bottom:1px solid transparent">
+  <a href="#top" style="display:flex;align-items:center;gap:13px">
+    <img src="assets/zuma-logo.png" alt="Zuma Producciones" style="width:42px;height:42px;filter:drop-shadow(0 3px 10px rgba(225,18,38,.4))">
+    <span data-brand style="font-weight:800;letter-spacing:.04em;font-size:18px;color:#fff;transition:color .4s">ZUMA</span>
+  </a>
+  <nav style="display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);flex-wrap:wrap">
+    <a data-nav href="#servicios" style="font-size:13px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.78);transition:color .25s" style-hover="color:#fff">SERVICIOS</a>
+    <a data-nav href="#portafolio" style="font-size:13px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.78);transition:color .25s" style-hover="color:#fff">PORTAFOLIO</a>
+    <a data-nav href="#proceso" style="font-size:13px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.78);transition:color .25s" style-hover="color:#fff">PROCESO</a>
+    <a data-nav href="#ubicacion" style="font-size:13px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.78);transition:color .25s" style-hover="color:#fff">UBICACIÓN</a>
+    <a data-nav href="#contacto" style="font-size:13px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.78);transition:color .25s" style-hover="color:#fff">CONTACTO</a>
+    <a href="#contacto" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cyan);color:var(--cyan);font-weight:600;font-size:13px;letter-spacing:.06em;padding:9px 18px;border-radius:100px;transition:background .25s,color .25s" style-hover="background:var(--cyan);color:#04161a">COTIZAR →</a>
+  </nav>
+</header>
+
+<!-- ============ HERO (full-bleed) ============ -->
+<section id="top" data-hero style="position:relative;min-height:100vh;overflow:hidden;background:#06080a;padding:120px clamp(18px,5vw,64px) 96px;display:flex;align-items:center">
+  <!-- full-bleed stand image -->
+  <img data-heroimg src="assets/stand-hero.png" alt="Stand Zuma Producciones" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%;animation:heroZoom 1.6s .05s cubic-bezier(.16,.84,.44,1) forwards">
+  <!-- legibility gradients -->
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,10,.95) 0%,rgba(6,8,10,.82) 30%,rgba(6,8,10,.4) 60%,rgba(6,8,10,.05) 100%)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,10,.6) 0%,transparent 24%,transparent 56%,rgba(6,8,10,.92) 100%)"></div>
+  <!-- faint dot texture -->
+  <div style="position:absolute;inset:0;opacity:.4;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(circle at 28% 50%,#000,transparent 68%)"></div>
+  <!-- moving spotlight -->
+  <div data-spot style="position:absolute;inset:0;opacity:0;transition:opacity .5s;mix-blend-mode:screen;pointer-events:none"></div>
+
+  <div style="position:relative;z-index:10;width:100%;max-width:1320px;margin:0 auto">
+    <!-- LEFT: headline -->
+    <div class="heroLeft" style="max-width:660px">
+      <div class="eyebrow" style="display:inline-flex;align-items:center;gap:9px;opacity:0;animation:fadeUp .8s .1s both">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)"></span>
+        <span style="font-size:12px;font-weight:600;letter-spacing:.32em;color:var(--cyan)">EXPERIENCIAS EN VIVO</span>
+      </div>
+      <h1 style="font-weight:800;font-size:clamp(40px,5.4vw,72px);line-height:.98;letter-spacing:-.02em;color:#fff;margin:20px 0 0">
+        <span style="display:block;overflow:hidden"><span style="display:block;animation:lineReveal 1s .15s cubic-bezier(.16,.84,.44,1) both">CREAMOS</span></span>
+        <span style="display:block;overflow:hidden"><span style="display:block;animation:lineReveal 1s .3s cubic-bezier(.16,.84,.44,1) both">ESPACIOS,</span></span>
+        <span style="display:block;overflow:hidden;margin-top:6px"><span style="display:block;font-weight:500;font-size:.46em;letter-spacing:.02em;color:rgba(255,255,255,.62);animation:lineReveal 1s .45s cubic-bezier(.16,.84,.44,1) both">conectamos <span data-rotate style="color:var(--cyan);font-weight:700;display:inline-block;min-width:5ch">marcas</span></span></span>
+      </h1>
+      <p style="max-width:38ch;margin:26px 0 0;font-size:15.5px;line-height:1.65;color:rgba(255,255,255,.66);opacity:0;animation:fadeUp .9s .7s both">
+        Diseño, fabricación y montaje de stands a la medida para expos y ferias. Del render 3D al piso de exhibición — todo con un mismo equipo.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:13px;margin-top:30px;opacity:0;animation:fadeUp .9s .85s both">
+        <a href="#contacto" style="display:inline-flex;align-items:center;gap:9px;background:var(--cyan);color:#04161a;font-weight:700;font-size:14px;padding:14px 24px;border-radius:100px;box-shadow:0 14px 36px -12px var(--cyan-glow);transition:transform .25s,box-shadow .25s" style-hover="transform:translateY(-3px);box-shadow:0 20px 46px -12px var(--cyan-glow)">Cotiza tu stand →</a>
+        <a href="#portafolio" style="display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.24);color:#fff;font-weight:600;font-size:14px;padding:14px 24px;border-radius:100px;transition:background .25s,border-color .25s" style-hover="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45)">Ver portafolio</a>
+      </div>
+
+      <!-- trust strip -->
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,3vw,40px);margin-top:42px;opacity:0;animation:fadeUp .9s 1s both">
+        <div>
+          <div style="font-weight:800;font-size:26px;line-height:1;color:#fff">450<span style="color:var(--cyan)">+</span></div>
+          <div style="font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.55);margin-top:5px">Stands entregados</div>
+        </div>
+        <span style="width:1px;height:36px;background:rgba(255,255,255,.16)"></span>
+        <div>
+          <div style="font-weight:800;font-size:26px;line-height:1;color:#fff">17</div>
+          <div style="font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.55);margin-top:5px">Años de experiencia</div>
+        </div>
+        <span style="width:1px;height:36px;background:rgba(255,255,255,.16)"></span>
+        <div>
+          <div style="font-weight:800;font-size:26px;line-height:1;color:#fff">120<span style="color:var(--cyan)">+</span></div>
+          <div style="font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.55);margin-top:5px">Ferias y expos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- floating markers over the stand -->
+  <div class="heroMk" style="position:absolute;inset:0;z-index:9;pointer-events:none">
+    <div style="position:absolute;right:24%;top:30%">
+      <span style="position:relative;display:flex;align-items:center;gap:11px;animation:floaty 5.5s ease-in-out infinite">
+        <span style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px">
+          <span style="position:absolute;inset:0;border:1.5px solid var(--cyan);border-radius:50%"></span>
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></span>
+        </span>
+        <span style="font-size:13px;font-weight:600;letter-spacing:.16em;color:#fff;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.7)">DISEÑO 3D</span>
+      </span>
+    </div>
+    <div style="position:absolute;right:30%;top:46%">
+      <span style="position:relative;display:flex;align-items:center;gap:11px;animation:floaty2 6.5s ease-in-out infinite">
+        <span style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px">
+          <span style="position:absolute;inset:0;border:1px solid var(--cyan);border-radius:50%;animation:ringPulse 2.6s ease-out 1s infinite"></span>
+          <span style="color:var(--cyan);font-size:20px;font-weight:300;line-height:1;animation:plusPulse 2.6s ease-in-out 1s infinite">+</span>
+        </span>
+        <span style="font-size:13px;font-weight:600;letter-spacing:.16em;color:#fff;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.7)">ILUMINACIÓN</span>
+      </span>
+    </div>
+    <div style="position:absolute;right:38%;top:64%">
+      <span style="position:relative;display:flex;align-items:center;gap:11px;animation:floaty 5s ease-in-out infinite">
+        <span style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px">
+          <span style="position:absolute;inset:0;border:1px solid var(--cyan);border-radius:50%;animation:ringPulse 2.6s ease-out infinite"></span>
+          <span style="color:var(--cyan);font-size:20px;font-weight:300;line-height:1;animation:plusPulse 2.6s ease-in-out infinite">+</span>
+        </span>
+        <span style="font-size:13px;font-weight:600;letter-spacing:.16em;color:#fff;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.7)">FABRICACIÓN</span>
+      </span>
+    </div>
+    <div style="position:absolute;right:12%;top:58%">
+      <span style="position:relative;display:flex;align-items:center;gap:11px;animation:floaty2 6s ease-in-out infinite">
+        <span style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px">
+          <span style="position:absolute;inset:0;border:1px solid var(--cyan);border-radius:50%;animation:ringPulse 2.6s ease-out .5s infinite"></span>
+          <span style="color:var(--cyan);font-size:20px;font-weight:300;line-height:1;animation:plusPulse 2.6s ease-in-out .5s infinite">+</span>
+        </span>
+        <span style="font-size:13px;font-weight:600;letter-spacing:.16em;color:#fff;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.7)">MONTAJE</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- social rail -->
+  <div class="socialRail" style="position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:16px">
+    <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.34em;color:rgba(255,255,255,.4);font-weight:600;margin-bottom:6px">SÍGUENOS</span>
+    <span style="width:1px;height:28px;background:rgba(255,255,255,.18)"></span>
+    <a href="https://www.facebook.com/zumaproducciones/" target="_blank" aria-label="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8);transition:transform .25s,background .25s,color .25s,border-color .25s" style-hover="transform:translateY(-3px);background:var(--cyan);color:#04161a;border-color:var(--cyan)">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3-.04-1.3-.13-2.46-.13-2.43 0-4.1 1.48-4.1 4.2v2.34H7.5V13h2.64v8h3.36z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8);transition:transform .25s,background .25s,color .25s,border-color .25s" style-hover="transform:translateY(-3px);background:var(--cyan);color:#04161a;border-color:var(--cyan)">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="{{ whatsapp }}" target="_blank" aria-label="WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8);transition:transform .25s,background .25s,color .25s,border-color .25s" style-hover="transform:translateY(-3px);background:var(--cyan);color:#04161a;border-color:var(--cyan)">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.05-.5.4-3.2-.7-2.7-1.1-4.3-3.9-4.4-4-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.3.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2z"/></svg>
+    </a>
+  </div>
+
+  <!-- bottom row -->
+  <div style="position:absolute;left:clamp(18px,5vw,64px);bottom:24px;z-index:10;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.4)">© <span data-year>2025</span> ZUMA PRODUCCIONES</div>
+  <div style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:6px;animation:cueBob 2s ease-in-out infinite">
+    <span style="font-size:18px;color:var(--cyan)">↓</span>
+  </div>
+  <div style="position:absolute;right:clamp(18px,5vw,64px);bottom:24px;z-index:10;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.4)">ZUMAPRODUCCIONES.COM</div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div style="position:relative;z-index:6;background:linear-gradient(180deg,#06080a,#0a0c0f);overflow:hidden;padding:28px 0;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)">
+  <div style="position:absolute;left:0;top:0;bottom:0;width:16%;z-index:3;background:linear-gradient(90deg,#07090b,transparent);pointer-events:none"></div>
+  <div style="position:absolute;right:0;top:0;bottom:0;width:16%;z-index:3;background:linear-gradient(270deg,#07090b,transparent);pointer-events:none"></div>
+  <div style="position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:240px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);filter:blur(.5px)"></div>
+  <div style="display:flex;width:max-content;animation:marquee 30s linear infinite">
+    <sc-for list="{{ feriasLoop }}" as="f" hint-placeholder-count="10">
+      <span style="display:inline-flex;align-items:center;gap:28px;padding:0 32px;font-weight:700;font-size:clamp(18px,2.3vw,32px);letter-spacing:.01em;white-space:nowrap">
+        <span style="background:linear-gradient(180deg,#ffffff,#7e858e);-webkit-background-clip:text;background-clip:text;color:transparent">{{ f }}</span>
+        <span style="display:inline-flex;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)"></span>
+      </span>
+    </sc-for>
+  </div>
+</div>
+
+<!-- ============ SERVICIOS (Apple light) ============ -->
+<section id="servicios" style="position:relative;padding:clamp(72px,10vw,140px) clamp(18px,5vw,64px);background:radial-gradient(120% 90% at 70% 10%,#11161c 0%,#0a0c0f 60%,#06080a 100%)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1);text-align:center;margin-bottom:56px">
+      <span style="font-size:12px;font-weight:600;letter-spacing:.28em;color:var(--cyan)">QUÉ HACEMOS</span>
+      <h2 style="font-weight:700;font-size:clamp(30px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:14px auto 0;max-width:18ch;color:#fff">Un solo equipo, de la idea al montaje.</h2>
+      <p style="max-width:52ch;margin:18px auto 0;font-size:16px;line-height:1.6;color:rgba(255,255,255,.62)">Sin intermediarios ni sorpresas: diseño, fabricación y logística in-house para que tu stand llegue impecable y a tiempo.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+        <div data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .8s cubic-bezier(.16,.84,.44,1),border-color .3s,box-shadow .3s,transform .3s;position:relative;padding:32px 28px 36px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.035)" style-hover="border-color:var(--cyan);box-shadow:0 24px 50px -28px var(--cyan-glow)">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:rgba(31,201,221,.14);color:var(--cyan);font-weight:700;font-size:15px;letter-spacing:.04em">{{ s.n }}</div>
+          <h3 style="font-weight:700;font-size:21px;margin:20px 0 10px;line-height:1.2;color:#fff">{{ s.t }}</h3>
+          <p style="font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.6);margin:0">{{ s.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTAFOLIO ============ -->
+<section id="portafolio" style="position:relative;padding:clamp(60px,8vw,120px) clamp(18px,5vw,64px);background:var(--light)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1);text-align:center;margin-bottom:46px">
+      <span style="font-size:12px;font-weight:600;letter-spacing:.28em;color:var(--cyan-deep)">PORTAFOLIO</span>
+      <h2 style="font-weight:700;font-size:clamp(30px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:14px auto 0;max-width:18ch">Stands que no pasan desapercibidos.</h2>
+      <p style="max-width:50ch;margin:18px auto 0;font-size:16px;line-height:1.6;color:var(--muted)">Una muestra de lo que construimos. Arrastra tus propias fotos a los espacios para personalizar la galería.</p>
+    </div>
+
+    <div data-reveal class="pfGrid" style="opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1)">
+
+      <!-- FEATURE (real image) -->
+      <div class="pfCell" data-figure2 style="grid-column:span 7;grid-row:span 2;position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);cursor:pointer;transition:transform .45s cubic-bezier(.16,.84,.44,1),box-shadow .45s,border-color .3s" style-hover="transform:translateY(-5px);box-shadow:0 30px 60px -26px rgba(0,0,0,.5);border-color:var(--cyan)">
+        <img src="assets/stand-glorieta.jpg" alt="Stand La Glorieta" style="width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,.84,.44,1)" data-zoom2>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,11,.9) 0%,rgba(6,8,11,.2) 40%,transparent 68%)"></div>
+        <span style="position:absolute;top:18px;left:18px;display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.16em;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:100px">FOOD &amp; BEVERAGE</span>
+        <div style="position:absolute;left:26px;right:26px;bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px">
+          <div>
+            <div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--cyan);margin-bottom:8px">EXPO ANTAD · 6×4 m</div>
+            <h3 style="font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin:0;color:#fff">La Glorieta · Stand a medida</h3>
+          </div>
+          <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(4px)">↗</span>
+        </div>
+      </div>
+
+      <!-- gal-1 -->
+      <div class="pfCell" style="grid-column:span 5;grid-row:span 1;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0c0e12;transition:transform .45s cubic-bezier(.16,.84,.44,1),box-shadow .45s,border-color .3s" style-hover="transform:translateY(-5px);box-shadow:0 26px 50px -26px rgba(0,0,0,.45);border-color:var(--cyan)">
+        <image-slot id="zuma-gal-1" shape="rect" placeholder="Arrastra una foto" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,.1) 46%,transparent 70%)"></div>
+        <span style="position:absolute;top:16px;left:16px;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:100px">TECNOLOGÍA</span>
+        <div style="position:absolute;left:18px;bottom:16px;pointer-events:none">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--cyan);margin-bottom:5px">EXPO MANUFACTURA · 6×4 m</div>
+          <h3 style="font-weight:700;font-size:18px;margin:0;color:#fff">Aurora Tech</h3>
+        </div>
+      </div>
+
+      <!-- gal-2 -->
+      <div class="pfCell" style="grid-column:span 5;grid-row:span 1;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0c0e12;transition:transform .45s cubic-bezier(.16,.84,.44,1),box-shadow .45s,border-color .3s" style-hover="transform:translateY(-5px);box-shadow:0 26px 50px -26px rgba(0,0,0,.45);border-color:var(--cyan)">
+        <image-slot id="zuma-gal-2" shape="rect" placeholder="Arrastra una foto" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,.1) 46%,transparent 70%)"></div>
+        <span style="position:absolute;top:16px;left:16px;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:100px">CORPORATIVO</span>
+        <div style="position:absolute;left:18px;bottom:16px;pointer-events:none">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--cyan);margin-bottom:5px">ABASTUR · 5×5 m</div>
+          <h3 style="font-weight:700;font-size:18px;margin:0;color:#fff">Grupo Andares</h3>
+        </div>
+      </div>
+
+      <!-- gal-3 -->
+      <div class="pfCell" style="grid-column:span 4;grid-row:span 1;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0c0e12;transition:transform .45s cubic-bezier(.16,.84,.44,1),box-shadow .45s,border-color .3s" style-hover="transform:translateY(-5px);box-shadow:0 26px 50px -26px rgba(0,0,0,.45);border-color:var(--cyan)">
+        <image-slot id="zuma-gal-3" shape="rect" placeholder="Arrastra una foto" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,.1) 46%,transparent 70%)"></div>
+        <span style="position:absolute;top:16px;left:16px;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:100px">SALUD</span>
+        <div style="position:absolute;left:18px;bottom:16px;pointer-events:none">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--cyan);margin-bottom:5px">EXPO MED · 4×3 m</div>
+          <h3 style="font-weight:700;font-size:18px;margin:0;color:#fff">Nova Pharma</h3>
+        </div>
+      </div>
+
+      <!-- gal-4 -->
+      <div class="pfCell" style="grid-column:span 4;grid-row:span 1;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0c0e12;transition:transform .45s cubic-bezier(.16,.84,.44,1),box-shadow .45s,border-color .3s" style-hover="transform:translateY(-5px);box-shadow:0 26px 50px -26px rgba(0,0,0,.45);border-color:var(--cyan)">
+        <image-slot id="zuma-gal-4" shape="rect" placeholder="Arrastra una foto" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,.1) 46%,transparent 70%)"></div>
+        <span style="position:absolute;top:16px;left:16px;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:100px">ALIMENTOS</span>
+        <div style="position:absolute;left:18px;bottom:16px;pointer-events:none">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--cyan);margin-bottom:5px">EXPO CAFÉ · 3×3 m</div>
+          <h3 style="font-weight:700;font-size:18px;margin:0;color:#fff">Café del Valle</h3>
+        </div>
+      </div>
+
+      <!-- gal-5 -->
+      <div class="pfCell" style="grid-column:span 4;grid-row:span 1;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0c0e12;transition:transform .45s cubic-bezier(.16,.84,.44,1),box-shadow .45s,border-color .3s" style-hover="transform:translateY(-5px);box-shadow:0 26px 50px -26px rgba(0,0,0,.45);border-color:var(--cyan)">
+        <image-slot id="zuma-gal-5" shape="rect" placeholder="Arrastra una foto" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,.1) 46%,transparent 70%)"></div>
+        <span style="position:absolute;top:16px;left:16px;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:100px">MOBILIARIO</span>
+        <div style="position:absolute;left:18px;bottom:16px;pointer-events:none">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--cyan);margin-bottom:5px">EXPO PACK · 4×4 m</div>
+          <h3 style="font-weight:700;font-size:18px;margin:0;color:#fff">Modena Diseño</h3>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1);display:flex;justify-content:center;margin-top:40px">
+      <a href="#contacto" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);color:#1d1d1f;font-weight:600;font-size:14px;letter-spacing:.02em;padding:14px 26px;border-radius:100px;background:#fff;transition:border-color .25s,box-shadow .25s,transform .25s" style-hover="border-color:var(--cyan-deep);box-shadow:0 16px 36px -20px rgba(0,0,0,.3);transform:translateY(-2px)">Cuéntanos tu proyecto <span style="color:var(--cyan-deep)">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section id="proceso" style="position:relative;padding:clamp(72px,10vw,140px) clamp(18px,5vw,64px);background:radial-gradient(120% 90% at 30% 10%,#11161c 0%,#0a0c0f 60%,#06080a 100%)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1);margin-bottom:56px">
+      <span style="font-size:12px;font-weight:600;letter-spacing:.28em;color:var(--cyan)">CÓMO TRABAJAMOS</span>
+      <h2 style="font-weight:700;font-size:clamp(30px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 0;max-width:16ch;color:#fff">Cinco pasos, cero estrés.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+        <div data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .8s cubic-bezier(.16,.84,.44,1);position:relative;padding:30px 22px 30px 0">
+          <div style="position:absolute;top:14px;left:0;right:0;height:1px;background:rgba(255,255,255,.12)"></div>
+          <div style="position:absolute;top:9px;left:0;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan-glow)"></div>
+          <span style="font-weight:800;font-size:38px;color:rgba(255,255,255,.14);display:block;margin-top:18px">{{ st.n }}</span>
+          <h3 style="font-weight:700;font-size:20px;margin:8px 0 8px;color:#fff">{{ st.t }}</h3>
+          <p style="font-size:14px;line-height:1.6;color:rgba(255,255,255,.6);margin:0;max-width:24ch">{{ st.d }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section style="position:relative;padding:clamp(64px,9vw,120px) clamp(18px,5vw,64px);background:var(--light)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:30px;text-align:center">
+    <sc-for list="{{ stats }}" as="x" hint-placeholder-count="4">
+      <div data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1)">
+        <div style="font-weight:800;font-size:clamp(46px,6.5vw,80px);line-height:1;letter-spacing:-.02em;color:#1d1d1f"><span data-count="{{ x.v }}">0</span>{{ x.suf }}</div>
+        <div style="margin-top:12px;font-size:14px;letter-spacing:.02em;color:var(--muted)">{{ x.l }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section id="ubicacion" style="position:relative;padding:clamp(72px,10vw,140px) clamp(18px,5vw,64px);background:radial-gradient(120% 90% at 75% 8%,#11161c 0%,#0a0c0f 60%,#06080a 100%)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1);margin-bottom:48px">
+      <span style="font-size:12px;font-weight:600;letter-spacing:.28em;color:var(--cyan)">UBICACIÓN</span>
+      <h2 style="font-weight:700;font-size:clamp(30px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 0;max-width:16ch;color:#fff">Visítanos en el taller.</h2>
+      <p style="max-width:54ch;margin:18px 0 0;font-size:16px;line-height:1.6;color:rgba(255,255,255,.62)">Diseñamos, fabricamos y montamos bajo un mismo techo. Agenda una visita a nuestro showroom y conoce los acabados en persona.</p>
+    </div>
+
+    <div class="locGrid" data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1)">
+      <!-- MAP -->
+      <div style="position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line-d);min-height:clamp(380px,46vw,500px);background:#0a0d11">
+        <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+          <rect width="800" height="560" fill="#0a0d11"/>
+          <g fill="#0e131a">
+            <rect x="40" y="40" width="180" height="150" rx="6"/>
+            <rect x="250" y="40" width="150" height="100" rx="6"/>
+            <rect x="600" y="60" width="160" height="140" rx="6"/>
+            <rect x="80" y="250" width="150" height="120" rx="6"/>
+            <rect x="560" y="270" width="200" height="150" rx="6"/>
+            <rect x="120" y="430" width="200" height="100" rx="6"/>
+            <rect x="430" y="440" width="150" height="90" rx="6"/>
+          </g>
+          <rect x="290" y="240" width="170" height="140" rx="12" fill="#0f1a16"/>
+          <path d="M-20 470 Q200 410 430 480 T840 460 L840 560 L-20 560 Z" fill="#0a1419"/>
+          <g stroke="#1a212b" stroke-width="16" stroke-linecap="round" fill="none">
+            <line x1="0" y1="220" x2="800" y2="220"/>
+            <line x1="0" y1="410" x2="800" y2="410"/>
+            <line x1="250" y1="0" x2="250" y2="560"/>
+            <line x1="540" y1="0" x2="540" y2="560"/>
+          </g>
+          <g stroke="#161c25" stroke-width="6" stroke-linecap="round" fill="none">
+            <line x1="0" y1="115" x2="800" y2="115"/>
+            <line x1="0" y1="500" x2="800" y2="500"/>
+            <line x1="115" y1="0" x2="115" y2="560"/>
+            <line x1="400" y1="0" x2="400" y2="560"/>
+            <line x1="680" y1="0" x2="680" y2="560"/>
+          </g>
+          <path d="M250 560 L250 300 L400 300 L400 232" fill="none" stroke="var(--cyan)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11" opacity=".8"/>
+        </svg>
+        <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 50% 42%,transparent 40%,rgba(6,8,11,.55) 100%)"></div>
+
+        <!-- pin -->
+        <div style="position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:11px;pointer-events:none">
+          <div style="position:relative;display:flex;align-items:center;justify-content:center;width:16px;height:16px">
+            <span style="position:absolute;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--cyan);animation:ringPulse 2.4s ease-out infinite"></span>
+            <span style="position:absolute;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--cyan);animation:ringPulse 2.4s ease-out 1.1s infinite"></span>
+            <span style="width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);border:2px solid #06080a"></span>
+          </div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#fff;background:rgba(8,9,12,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16);padding:7px 13px;border-radius:100px;white-space:nowrap">TALLER &amp; SHOWROOM</span>
+        </div>
+
+        <!-- address chip -->
+        <div style="position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:14px;background:rgba(10,12,16,.74);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1)">
+          <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;background:rgba(31,201,221,.16);color:var(--cyan);font-size:18px">⚲</span>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:600;color:#fff;line-height:1.3">Av. de las Ferias 1450, Parque Industrial Belenes</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:2px">Zapopan, Jalisco · C.P. 45145</div>
+          </div>
+          <span style="flex:none;display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#25d366;margin-left:auto">
+            <span style="width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 8px #25d366"></span>Abierto
+          </span>
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid var(--line-d)">
+            <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:rgba(31,201,221,.14);color:var(--cyan);font-size:19px">⚲</span>
+            <div>
+              <div style="font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.5);font-weight:600">DIRECCIÓN</div>
+              <div style="font-size:16px;color:#fff;margin-top:6px;line-height:1.5">Av. de las Ferias 1450, Parque Industrial Belenes<br>Zapopan, Jalisco, México · C.P. 45145</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid var(--line-d)">
+            <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:rgba(31,201,221,.14);color:var(--cyan);font-size:19px">◷</span>
+            <div>
+              <div style="font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.5);font-weight:600">HORARIO</div>
+              <div style="font-size:16px;color:#fff;margin-top:6px;line-height:1.6">Lun – Vie · 9:00 – 18:00<br>Sáb · 9:00 – 14:00</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:16px;padding:20px 0">
+            <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:rgba(31,201,221,.14);color:var(--cyan);font-size:18px">✆</span>
+            <div>
+              <div style="font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.5);font-weight:600">TELÉFONO</div>
+              <a href="tel:+523326148890" style="display:block;font-size:16px;color:#fff;margin-top:6px" style-hover="color:var(--cyan)">+52 33 2614 8890</a>
+            </div>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Parque+Industrial+Belenes+Zapopan+Jalisco" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;align-self:flex-start;background:var(--cyan);color:#04161a;font-weight:700;font-size:15px;padding:15px 28px;border-radius:100px;box-shadow:0 16px 40px -16px var(--cyan-glow);transition:transform .25s,box-shadow .25s" style-hover="transform:translateY(-2px);box-shadow:0 22px 50px -16px var(--cyan-glow)">Cómo llegar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO (dark bookend) ============ -->
+<section id="contacto" style="position:relative;padding:clamp(72px,10vw,140px) clamp(18px,5vw,64px);background:radial-gradient(120% 90% at 30% 20%,#11161c 0%,#0a0c0f 60%,#06080a 100%);overflow:hidden">
+  <div style="position:absolute;top:-10%;right:-5%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--cyan-glow),transparent 65%);opacity:.22;filter:blur(40px);pointer-events:none"></div>
+  <div style="position:relative;max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(40px,6vw,84px);align-items:center">
+    <div data-reveal style="opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.44,1),transform .9s cubic-bezier(.16,.84,.44,1)">
+      <span style="font-size:12px;font-weight:600;letter-spacing:.28em;color:var(--cyan)">HABLEMOS</span>
+      <h2 style="font-weight:700;font-size:clamp(32px,4.8vw,58px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 20px;max-width:14ch;color:#fff">¿Tienes una feria a la vista?</h2>
+      <p style="font-size:16.5px;line-height:1.65;color:rgba(255,255,255,.66);max-width:42ch;margin:0 0 30px">Cuéntanos las medidas de tu espacio y la fecha del evento. Te enviamos una propuesta con render 3D sin compromiso.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <a href="{{ whatsapp }}" target="_blank" style="display:inline-flex;align-items:center;gap:12px;font-size:15.5px;font-weight:500;color:#fff" style-hover="color:var(--cyan)">
+          <span style="display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:12px;background:rgba(37,211,102,.16);color:#25d366;font-size:19px">✆</span>
+          WhatsApp directo
+        </a>
+        <a href="mailto:hola@zumaproducciones.com" style="display:inline-flex;align-items:center;gap:12px;font-size:15.5px;font-weight:500;color:#fff" style-hover="color:var(--cyan)">
+          <span style="display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:12px;background:rgba(31,201,221,.16);color:var(--cyan);font-size:17px">✉</span>
+          hola@zumaproducciones.com
+        </a>
+      </div>
+    </div>
+
+    <form data-form onSubmit="{{ onSubmit }}" style="position:relative;padding:clamp(26px,3vw,38px);border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.04);backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:14px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <input name="nombre" placeholder="Nombre" required style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:15px;outline:none" style-focus="border-color:var(--cyan)">
+        <input name="empresa" placeholder="Empresa" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:15px;outline:none" style-focus="border-color:var(--cyan)">
+      </div>
+      <input name="contacto" placeholder="Correo o teléfono" required style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:15px;outline:none" style-focus="border-color:var(--cyan)">
+      <textarea name="mensaje" placeholder="Cuéntanos sobre tu stand: feria, fecha, medidas (ej. 3x3 m)…" rows="4" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:15px;outline:none;resize:vertical" style-focus="border-color:var(--cyan)"></textarea>
+      <button type="submit" style="margin-top:4px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--cyan);color:#04161a;font-weight:700;font-size:15.5px;padding:16px;border:none;border-radius:100px;cursor:pointer;box-shadow:0 16px 40px -14px var(--cyan-glow);transition:transform .25s,box-shadow .25s;font-family:inherit" style-hover="transform:translateY(-2px);box-shadow:0 22px 50px -14px var(--cyan-glow)">Solicitar cotización →</button>
+      <div data-success style="display:none;text-align:center;padding:8px 0 2px;color:#25d366;font-weight:600;font-size:15px">¡Gracias! Te contactamos en breve. 🎉</div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="background:var(--ink);padding:48px clamp(18px,5vw,64px)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="assets/zuma-logo.png" alt="" style="width:38px;height:38px">
+      <div>
+        <div style="font-weight:800;letter-spacing:.04em;font-size:15px;color:#fff">ZUMA PRODUCCIONES</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px">Diseño y construcción de stands · Expos &amp; Ferias</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <a href="https://www.facebook.com/zumaproducciones/" target="_blank" aria-label="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8);transition:background .25s,color .25s" style-hover="background:var(--cyan);color:#04161a">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3-.04-1.3-.13-2.46-.13-2.43 0-4.1 1.48-4.1 4.2v2.34H7.5V13h2.64v8h3.36z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8);transition:background .25s,color .25s" style-hover="background:var(--cyan);color:#04161a">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+    <div style="font-size:12px;color:rgba(255,255,255,.4)">© <span data-year2>2025</span> Zuma Producciones</div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FAB ============ -->
+<a href="{{ whatsapp }}" target="_blank" aria-label="WhatsApp" style="position:fixed;right:22px;bottom:22px;z-index:200;display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 12px 30px -6px rgba(37,211,102,.6);animation:floaty 4s ease-in-out infinite;transition:transform .25s" style-hover="transform:scale(1.08)">
+  <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M16.04 4C9.4 4 4 9.4 4 16.04c0 2.12.55 4.18 1.6 6L4 28l6.13-1.6a12 12 0 0 0 5.9 1.5h.01c6.64 0 12.04-5.4 12.04-12.04S22.68 4 16.04 4zm0 21.9h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.64.95.97-3.55-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.46 4.45-9.9 9.9-9.9 2.65 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.45 9.9-9.9 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.2 5.07 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1fc9dd&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;spotlight&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5215555555555&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const ferias = ['EXPO ANTAD','ALIMENTARIA','THE GREEN EXPO','EXPO CAFÉ','ABASTUR','EXPO PACK','TECNO CARNE','EXPO MANUFACTURA'];
+    const whatsapp = (this.props.whatsapp && String(this.props.whatsapp).startsWith('http'))
+      ? this.props.whatsapp
+      : 'https://wa.me/' + ((this.props.whatsapp || '5215555555555').replace(/[^0-9]/g,'')) + '?text=' + encodeURIComponent('Hola Zuma, quiero cotizar un stand');
+    return {
+      feriasLoop: ferias.concat(ferias),
+      whatsapp,
+      services: [
+        {n:'01', t:'Diseño & Render 3D', d:'Concepto, planos y renders fotorrealistas para que apruebes tu stand antes de fabricarlo.'},
+        {n:'02', t:'Fabricación a medida', d:'Taller propio: carpintería, metal, acrílico y melamina con acabados de exhibición.'},
+        {n:'03', t:'Montaje & Logística', d:'Transporte, montaje y desmontaje en cualquier recinto del país, siempre a tiempo.'},
+        {n:'04', t:'Iluminación & AV', d:'Luz arquitectónica, pantallas y multimedia que le dan vida a tu espacio.'},
+        {n:'05', t:'Gráfica & Branding', d:'Gran formato, letras 3D, lonas y vinil con color calibrado a tu marca.'},
+        {n:'06', t:'Mobiliario & Renta', d:'Counters, salas, vitrinas y mobiliario premium en renta o a la medida.'},
+      ],
+      steps: [
+        {n:'01', t:'Briefing', d:'Escuchamos tu objetivo, medidas del espacio y presupuesto.'},
+        {n:'02', t:'Diseño 3D', d:'Propuesta visual y render fotorrealista para tu aprobación.'},
+        {n:'03', t:'Fabricación', d:'Producción en taller con control de calidad.'},
+        {n:'04', t:'Montaje', d:'Instalamos y dejamos todo listo antes de la inauguración.'},
+        {n:'05', t:'Soporte en piso', d:'Acompañamiento durante el evento y desmontaje.'},
+      ],
+      stats: [
+        {v:450, suf:'+', l:'Stands entregados'},
+        {v:17, suf:' años', l:'De experiencia'},
+        {v:120, suf:'+', l:'Ferias y expos'},
+        {v:100, suf:'%', l:'Diseño a la medida'},
+      ],
+      onSubmit: (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const ok = form.querySelector('[data-success]');
+        const grid = form.querySelector('div[style*="grid-template-columns"]');
+        if (grid) grid.style.display = 'none';
+        form.querySelectorAll('input,textarea,button').forEach(el => { el.style.display = 'none'; });
+        if (ok) ok.style.display = 'block';
+      },
+    };
+  }
+
+  componentDidMount() {
+    const root = this.el || document;
+
+    // accent override
+    const accent = this.props.accentColor;
+    if (accent) {
+      const hex = accent.replace('#','');
+      const r = parseInt(hex.substring(0,2),16), g = parseInt(hex.substring(2,4),16), b = parseInt(hex.substring(4,6),16);
+      const dk = (c)=>Math.max(0,Math.round(c*0.62));
+      document.documentElement.style.setProperty('--cyan', accent);
+      document.documentElement.style.setProperty('--cyan-deep', `rgb(${dk(r)},${dk(g)},${dk(b)})`);
+      document.documentElement.style.setProperty('--cyan-glow', `rgba(${r},${g},${b},.5)`);
+    }
+    this._spotOn = this.props.spotlight !== false;
+
+    root.querySelectorAll('[data-year],[data-year2]').forEach(el=>el.textContent = new Date().getFullYear());
+
+    // rotating word
+    const rot = root.querySelector('[data-rotate]');
+    if (rot){
+      const words = ['marcas','miradas','clientes','historias','momentos'];
+      let i = 0;
+      this._rotTimer = setInterval(()=>{
+        i = (i+1)%words.length;
+        rot.style.transition = 'opacity .35s, transform .35s';
+        rot.style.opacity = '0'; rot.style.transform = 'translateY(10px)';
+        setTimeout(()=>{ rot.textContent = words[i]; rot.style.opacity = '1'; rot.style.transform = 'none'; }, 360);
+      }, 2400);
+    }
+
+    // reveal on scroll
+    const reveals = Array.from(root.querySelectorAll('[data-reveal]'));
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach((en)=>{ if (en.isIntersecting){ en.target.style.opacity='1'; en.target.style.transform='none'; io.unobserve(en.target); } });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach((el)=>{
+      const sibs = Array.from(el.parentElement ? el.parentElement.children : []).filter(c=>c.hasAttribute && c.hasAttribute('data-reveal'));
+      const idx = sibs.indexOf(el);
+      if (idx > 0) el.style.transitionDelay = (idx * 0.08) + 's';
+      io.observe(el);
+    });
+    this._fallback = setTimeout(()=>reveals.forEach(el=>{el.style.opacity='1';el.style.transform='none';}), 4000);
+
+    // counters
+    const counters = Array.from(root.querySelectorAll('[data-count]'));
+    const cio = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if (en.isIntersecting){
+          const el = en.target; const target = parseInt(el.getAttribute('data-count'),10) || 0;
+          const dur = 1500; const t0 = performance.now();
+          const tick = (now)=>{ const p = Math.min(1,(now-t0)/dur); el.textContent = Math.round(target*(1-Math.pow(1-p,3))).toString(); if (p<1) requestAnimationFrame(tick); };
+          requestAnimationFrame(tick); cio.unobserve(el);
+        }
+      });
+    }, {threshold:0.4});
+    counters.forEach(el=>cio.observe(el));
+
+    // header scroll state (light page -> turns white)
+    const header = root.querySelector('[data-header]');
+    const brand = root.querySelector('[data-brand]');
+    const navs = Array.from(root.querySelectorAll('[data-nav]'));
+    const onScroll = ()=>{
+      if (!header) return;
+      const solid = window.scrollY > (window.innerHeight - 90);
+      if (solid){
+        header.style.background='rgba(255,255,255,.82)'; header.style.backdropFilter='blur(16px)';
+        header.style.borderBottomColor='var(--line)'; header.style.padding='12px clamp(18px,5vw,64px)';
+        if (brand) brand.style.color='#1d1d1f';
+        navs.forEach(n=>n.style.color='#1d1d1f');
+      } else {
+        header.style.background='transparent'; header.style.backdropFilter='none';
+        header.style.borderBottomColor='transparent'; header.style.padding='18px clamp(18px,5vw,64px)';
+        if (brand) brand.style.color='#fff';
+        navs.forEach(n=>n.style.color='rgba(255,255,255,.78)');
+      }
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    this._onScroll = onScroll; onScroll();
+
+    // hero parallax + spotlight
+    const hero = root.querySelector('[data-hero]');
+    const layers = Array.from(root.querySelectorAll('[data-parallax]'));
+    const spot = root.querySelector('[data-spot]');
+    if (hero){
+      const onMove = (e)=>{
+        const rc = hero.getBoundingClientRect();
+        const cx = (e.clientX - rc.left)/rc.width - 0.5;
+        const cy = (e.clientY - rc.top)/rc.height - 0.5;
+        layers.forEach(l=>{ const f = parseFloat(l.getAttribute('data-parallax'))||0.05; l.style.transform = `translate(${-cx*f*100}px,${-cy*f*100}px)`; });
+        if (spot && this._spotOn){ spot.style.opacity='.7'; spot.style.background = `radial-gradient(360px circle at ${(cx+0.5)*100}% ${(cy+0.5)*100}%, var(--cyan-glow), transparent 60%)`; }
+      };
+      const onLeave = ()=>{ if (spot) spot.style.opacity='0'; layers.forEach(l=>{ l.style.transform=''; }); };
+      hero.addEventListener('mousemove', onMove);
+      hero.addEventListener('mouseleave', onLeave);
+      this._heroMove = onMove; this._heroLeave = onLeave; this._hero = hero;
+    }
+
+    const fig2 = root.querySelector('[data-figure2]'); const zoom2 = root.querySelector('[data-zoom2]');
+    if (fig2 && zoom2){
+      fig2.addEventListener('mouseenter', ()=>{ zoom2.style.transform='scale(1.06)'; });
+      fig2.addEventListener('mouseleave', ()=>{ zoom2.style.transform='scale(1)'; });
+    }
+  }
+
+  componentWillUnmount(){
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    if (this._hero){ this._hero.removeEventListener('mousemove', this._heroMove); this._hero.removeEventListener('mouseleave', this._heroLeave); }
+    if (this._fallback) clearTimeout(this._fallback);
+    if (this._rotTimer) clearInterval(this._rotTimer);
+  }
+}
+</script>
+</body>
+</html>
